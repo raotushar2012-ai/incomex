@@ -12,11 +12,10 @@ export default function ProtectedRoute({ children }) {
       setUser(u);
       setLoading(false);
     });
-
     return () => unsub();
   }, []);
 
   if (loading) return <h3>Loading...</h3>;
 
-  return user ? children : <Navigate to="/" />;
+  return user ? children : <Navigate to="/login" />;
 }

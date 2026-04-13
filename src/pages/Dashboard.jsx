@@ -11,16 +11,35 @@ export default function Dashboard() {
   };
 
   return (
-    <div style={{ padding: 40, background: "#0f172a", color: "white", minHeight: "100vh" }}>
+    <div style={styles.container}>
       <h1>📊 IncomeX Dashboard</h1>
 
-      <div style={{ marginTop: 20 }}>
-        <p>💰 Revenue: $0</p>
-        <p>👥 Users: 0</p>
-        <p>⚡ Plan: Free</p>
+      <div style={styles.grid}>
+        <div style={styles.card}>💰 Earnings: $0</div>
+        <div style={styles.card}>📦 Orders: 0</div>
+        <div style={styles.card}>⭐ Rating: 0</div>
       </div>
 
       <button onClick={logout}>Logout</button>
     </div>
   );
 }
+
+const styles = {
+  container: {
+    padding: 40,
+    background: "#0f172a",
+    color: "white",
+    minHeight: "100vh",
+  },
+  grid: {
+    display: "flex",
+    gap: 20,
+    marginTop: 20,
+  },
+  card: {
+    background: "#1e293b",
+    padding: 20,
+    borderRadius: 10,
+  },
+};
